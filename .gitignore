@@ -1,0 +1,14 @@
+# Archived source materials and references
+archive/
+
+# Local logs
+*.log
+
+# Vercel local metadata
+.vercel/
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
