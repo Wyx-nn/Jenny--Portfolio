@@ -25,6 +25,7 @@ export const siteContent = {
   },
   home: {
     headline: "I'm Jenny (Yuxin) Wang.",
+    headlineDesktopLines: ["I'm Jenny (Yuxin)", "Wang."],
     subheadline: "Learning Experience Designer & Facilitator",
     supportLine: "Structured, engaging, and learner-centered.",
     roleTags: [

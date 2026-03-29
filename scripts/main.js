@@ -156,12 +156,15 @@ function renderNav() {
 
 function renderHome() {
   const { home } = siteContent;
+  const headlineMarkup = Array.isArray(home.headlineDesktopLines)
+    ? `${escapeHtml(home.headlineDesktopLines[0])}<br class="hero-copy__headline-break">${escapeHtml(home.headlineDesktopLines[1])}`
+    : escapeHtml(home.headline);
 
   root.home.innerHTML = `
     <div class="shell hero-layout">
       <div class="hero-copy">
         <div class="stack stack--sm">
-          <h1>${escapeHtml(home.headline)}</h1>
+          <h1>${headlineMarkup}</h1>
           <h2>${escapeHtml(home.subheadline)}</h2>
           <p class="hero-copy__support">${escapeHtml(home.supportLine)}</p>
         </div>
@@ -267,7 +270,7 @@ function buildTimelineEntries(journey) {
   ];
 }
 
-function renderTimelineCard(entry, side, icon) {
+function renderTimelineCard(entry, side, icon, label) {
   const accentClass = entry.accent ? ` timeline__card--${entry.accent}` : "";
   const iconClass = entry.accent
     ? ` timeline__card-icon--${entry.accent}`
@@ -276,6 +279,7 @@ function renderTimelineCard(entry, side, icon) {
   return `
     <article class="timeline__card timeline__card--${side}${accentClass}">
       <div class="timeline__card-copy">
+        <span class="timeline__card-label">${escapeHtml(label)}</span>
         <h4>${escapeHtml(entry.meta)}</h4>
         <p class="timeline__card-kicker">${escapeHtml(entry.title)}</p>
         <div class="timeline__card-facts timeline__card-facts--${side}">
@@ -301,7 +305,7 @@ function renderTimelineRow(item) {
     nodeClasses.push(`timeline__node--${item.nodeAccent ?? item.entry.accent}`);
   }
 
-  const card = renderTimelineCard(item.entry, item.side, item.icon);
+  const card = renderTimelineCard(item.entry, item.side, item.icon, item.label);
 
   if (item.side === "left") {
     return `

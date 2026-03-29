@@ -276,6 +276,17 @@ p {
   gap: 2rem;
 }
 
+.hero-copy h1 {
+  max-width: 12.4ch;
+  font-size: clamp(2.85rem, 5.9vw, 4.6rem);
+  line-height: 1.07;
+  text-wrap: balance;
+}
+
+.hero-copy__headline-break {
+  display: block;
+}
+
 .hero-copy h2 {
   color: var(--accent);
   font-size: clamp(1.75rem, 3vw, 2.4rem);
@@ -436,6 +447,10 @@ p {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted-soft);
+}
+
+.timeline__card-label {
+  display: none;
 }
 
 .profile-card__eyebrow {
@@ -1820,6 +1835,10 @@ p {
 }
 
 @media (max-width: 1100px) {
+  .hero-copy__headline-break {
+    display: none;
+  }
+
   .page-section--contact .shell {
     width: var(--shell-width);
   }
@@ -1993,6 +2012,10 @@ p {
     display: none;
   }
 
+  .timeline__rows {
+    gap: 0.95rem;
+  }
+
   .timeline__row {
     grid-template-columns: 1fr;
     gap: 0;
@@ -2000,15 +2023,115 @@ p {
 
   .timeline__row--breather,
   .timeline__row--featured {
-    margin-top: 0.7rem;
+    margin-top: 0;
   }
 
   .timeline__row--left .timeline__card,
   .timeline__row--right .timeline__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.85rem;
     width: 100%;
     margin: 0;
+    padding: 1rem 1rem 0.95rem;
     justify-self: stretch;
     text-align: left;
+  }
+
+  .timeline__card--teal,
+  .timeline__card--ink {
+    padding: 1rem 1rem 0.95rem;
+  }
+
+  .timeline__card-copy {
+    gap: 0.22rem;
+  }
+
+  .timeline__card-label {
+    display: inline-flex;
+    justify-self: start;
+    margin-bottom: 0.28rem;
+    padding: 0.24rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(249, 249, 251, 0.92);
+    border: 1px solid rgba(117, 124, 129, 0.12);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: rgba(117, 124, 129, 0.82);
+  }
+
+  .timeline__card--teal .timeline__card-label {
+    background: rgba(230, 246, 247, 0.95);
+    border-color: rgba(43, 104, 109, 0.12);
+    color: var(--accent);
+  }
+
+  .timeline__card--ink .timeline__card-label {
+    background: rgba(17, 24, 39, 0.06);
+    border-color: rgba(19, 24, 29, 0.08);
+    color: rgba(19, 24, 29, 0.72);
+  }
+
+  .timeline__card h4,
+  .timeline__card--teal h4,
+  .timeline__card--ink h4 {
+    font-size: 1rem;
+    line-height: 1.18;
+  }
+
+  .timeline__card-kicker {
+    font-size: 0.66rem;
+    line-height: 1.35;
+  }
+
+  .timeline__card-facts,
+  .timeline__card-facts--left,
+  .timeline__card-facts--right {
+    justify-content: flex-start;
+    gap: 0.4rem 0.42rem;
+    margin-top: 0.58rem;
+  }
+
+  .timeline__card-period {
+    flex: 0 0 100%;
+    font-size: 0.68rem;
+  }
+
+  .timeline__card-divider {
+    display: none;
+  }
+
+  .timeline__card .timeline-tag {
+    min-height: 1.12rem;
+    padding: 0.22rem 0.46rem;
+    font-size: 0.56rem;
+  }
+
+  .timeline__card-icon {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+    margin-top: 0.06rem;
+  }
+
+  .timeline__card-icon--muted {
+    width: 1.45rem;
+    height: 1.45rem;
+  }
+
+  .timeline__card-icon--teal,
+  .timeline__card-icon--ink {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.62rem;
+  }
+
+  .timeline__card-icon--teal svg,
+  .timeline__card-icon--ink svg {
+    width: 1rem;
+    height: 1rem;
   }
 
   .timeline__card-tags--left,
