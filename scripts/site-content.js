@@ -4,6 +4,7 @@ const aiToolsCanvaDeck =
   "https://www.canva.com/design/DAHAJBASjnw/fCt7KMJ8ZIz2xlOj2gAvHQ/view?utm_content=DAHAJBASjnw&utm_campaign=designshare&utm_medium=embeds&utm_source=link";
 const workplaceLearningDeck =
   "https://www.canva.com/design/DAG23q3R5wo/lUAZQfj-SjfzR-A7W4741Q/view?utm_content=DAG23q3R5wo&utm_campaign=designshare&utm_medium=embeds&utm_source=link";
+const canvaTeachingProgramUrl = "https://canva-teaching-program-qbkc5bx.gamma.site/";
 
 export const siteContent = {
   meta: {
@@ -26,12 +27,12 @@ export const siteContent = {
   home: {
     headline: "I'm Jenny (Yuxin) Wang.",
     headlineDesktopLines: ["I'm Jenny (Yuxin)", "Wang."],
-    subheadline: "Learning Experience Designer & Facilitator",
+    subheadline: "Learning Designer & Program Coordinator",
     supportLine: "Structured, engaging, and learner-centered.",
     roleTags: [
-      "Program Coordinator",
-      "Learning Support Professional",
-      "Learning Analyst"
+      "Learning Design",
+      "Program Operations",
+      "AI-Enhanced Content"
     ],
     shortcuts: [
       {
@@ -53,101 +54,91 @@ export const siteContent = {
   about: {
     label: "About",
     title: "Where Learning, Support, and Structure Meet",
-    paragraph:
-      "I'm a University of Toronto MEd candidate with a background in STEM, education, and bilingual communication. My work sits at the intersection of learning design, facilitation, and structured support - grounded in learner needs, analytical thinking, and practical execution.",
+    paragraphs: [
+      "I’m an M.Ed. candidate at the University of Toronto with experience across learning design, educational technology, training, and program coordination.",
+      "I focus on creating structured, learner-centered experiences and supporting programs through thoughtful design, digital tools, collaboration, and continuous improvement."
+    ],
     card: {
       eyebrow: "Self-Driven Learner",
       name: "Jenny (Yuxin) Wang",
-      education: "MEd, University of Toronto",
+      education: "M.Ed. Candidate, University of Toronto",
       location: "Toronto, ON",
-      traits: ["Bilingual", "Learner-Centered", "Data-Informed"],
+      traits: ["Learner-Centered", "Bilingual", "Data-Informed", "AI-Enabled"],
       toolstackLines: [
-        "Storyline · Rise · Vyond · CapCut · Canva · HeyGen · Mentimeter",
-        "SPSS · R Studio · Excel"
-      ],
-      currentlyLearning: "Vibe Coding & AI-Assisted Web Development"
+        "Articulate 360 · LMS / Quercus · Vyond · Canva · HeyGen · Mentimeter",
+        "Microsoft 365 · Excel · SPSS · R Studio"
+      ]
     },
     journey: {
       title: "Career Journey",
-      leftLabel: "Projects",
-      rightLabel: "Experiences",
-      projects: [
+      entries: [
         {
-          title: "College of Life Science, CNU",
+          title: "Leslie Dan Faculty of Pharmacy, University of Toronto",
+          meta: "Project Assistant – Healthcare Education Technology",
+          metaLines: ["Project Assistant –", "Healthcare Education Technology"],
+          period: "2026.06 – Present",
+          tags: ["E-LEARNING", "ARTICULATE 360", "SME COLLABORATION"],
+          icon: "present"
+        },
+        {
+          title: "Student Housing & Residence Life, University of Toronto Mississauga",
+          meta: "Student Staff Training Intern",
+          period: "2026.05 – 09",
+          tags: ["TRAINING OPERATIONS", "PROJECT COLLABORATION", "LMS"],
+          icon: "groups"
+        },
+        {
+          title: "Factor-Inwentash Faculty of Social Work, University of Toronto",
+          titleLines: ["Factor-Inwentash Faculty of Social Work", "University of Toronto"],
+          meta: "Project Coordinator",
+          period: "2025.11 – Present",
+          tags: ["PROGRAM COORDINATION", "INSTRUCTIONAL DEVELOPMENT", "AI CONTENT"],
+          icon: "inventory"
+        },
+        {
+          title: "Department of Mathematics, University of Toronto",
+          titleLines: ["Department of Mathematics", "University of Toronto"],
+          meta: "Math Outreach Assistant",
+          period: "2026.03 – 07",
+          tags: ["LEARNER SUPPORT", "STEM EDUCATION", "PROGRAM DELIVERY"],
+          icon: "calculate"
+        },
+        {
+          title: "Deloitte",
+          meta: "Learning & Development Intern",
+          period: "2025.05 – 07",
+          tags: ["CORPORATE L&D", "LMS OPERATIONS", "LEARNING ANALYTICS"],
+          icon: "present"
+        },
+        {
+          title: "MINTH Group",
+          meta: "Data Analysis & Operations Intern",
+          period: "2024.09 – 12",
+          tags: ["DATA ANALYSIS", "OPERATIONS", "PROCESS IMPROVEMENT"],
+          icon: "analytics"
+        },
+        {
+          title: "New Oriental / New Channel",
+          meta: "Teaching Assistant – IELTS / TOEFL",
+          period: "2024.06 – 08",
+          tags: ["LEARNER SUPPORT", "INTERNATIONAL EDUCATION"],
+          icon: "language"
+        },
+        {
+          title: "Elementary Science + Junior High Biology",
+          meta: "K–12 Teaching Practicum",
+          period: "Jan 2024 · Mar–Jun 2024",
+          tags: ["TEACHING", "CLASSROOM PRACTICE", "STEM EDUCATION"],
+          icon: "school"
+        },
+        {
+          title: "College of Life Sciences, CNU",
           meta: "Student Union President",
-          period: "2023-2024",
-          tags: ["Student Engagement", "Coordination", "Team Leadership"]
-        },
-        {
-          title: "Canva Teaching Program",
-          meta: "Learning Designer",
-          period: "2025.09-12",
-          tags: ["Curriculum Design", "Digital Learning"],
-          accent: "teal"
-        },
-        {
-          title: "Career Workshop",
-          meta: "Workshop Facilitator",
-          period: "2025.10-Present",
-          tags: ["Workshop Design", "Facilitation", "Learner Engagement"]
-        },
-        {
-          title: "SSLD Project",
-          meta: "Instruction & Program Support",
-          period: "2025.11-Present",
-          tags: ["Content Design", "Volunteer Recruitment"],
-          accent: "teal"
-        },
-        {
-          title: "Islam & Mental Health",
-          meta: "Program Assistant",
-          period: "2026.03-Present",
-          tags: [
-            "Mental Health Learning",
-            "Inclusion",
-            "Expanding Perspective"
-          ]
+          period: "2022 – 2024",
+          tags: ["LEADERSHIP", "COORDINATION", "STUDENT ENGAGEMENT"],
+          icon: "groups"
         }
-      ],
-        experiences: [
-          {
-            title: "Elementary Teaching Practicum",
-            meta: "Science Intern Teacher",
-            period: "2024.01",
-            tags: ["Classroom Support", "Learner Engagement", "Event Facilitation"]
-          },
-          {
-            title: "Junior High School Practicum",
-            meta: "Biology Intern Teacher",
-            period: "2024.03-05",
-            tags: ["STEM Education", "Instruction", "Classroom Practice"]
-          },
-          {
-            title: "IELTS / TOEFL Program",
-            meta: "Teaching Assistant",
-            period: "2024.06-08",
-            tags: ["Learning Support", "Student Service", "International Education"]
-          },
-          {
-            title: "MINTH Group",
-            meta: "Data Analysis & Operation Intern",
-            period: "2024.09-12",
-            tags: ["Data Analysis", "Operations", "Process Support"]
-          },
-          {
-            title: "Deloitte",
-            meta: "Learning & Development Intern",
-          period: "2025.05-07",
-          tags: ["LMS Operations", "Data Analytics", "eLearning Support"],
-          accent: "ink"
-          },
-          {
-            title: "University of Toronto",
-            meta: "Math Outreach Assistant",
-            period: "2026.03-Present",
-            tags: ["STEM Education", "Student Service", "Event Coordination"]
-          }
-        ]
+      ]
     }
   },
   work: {
@@ -155,27 +146,27 @@ export const siteContent = {
     title: "Projects",
     featuredProject: {
       eyebrow: "Featured Case Study",
-      title: "Canva Teaching Program",
+      title: "AI-Assisted Learning: From Support Tool to Educator Judgment",
       description:
-        "A structured learning program designed to help university students strengthen visual communication for academic and career development.",
+        "A self-paced Rise microlearning on critical AI use in adult learning and assessment design.",
       tags: [
-        "Curriculum Design",
-        "Digital Literacy",
-        "Academic & Career Development"
+        "ARTICULATE RISE",
+        "AI LITERACY",
+        "ASSESSMENT DESIGN"
       ],
-      ctaLabel: "Course Detail Page",
-      href: "https://canva-teaching-program-qbkc5bx.gamma.site/",
+      ctaLabel: "Launch Microlearning",
+      href: "/assets/microlearning/ai-assisted-learning/index.html",
       image: {
-        src: "assets/images/canva-cover.jpg",
-        alt: "Canva Teaching Program presentation cover"
-      }
+        src: "assets/images/ai-assisted-learning-cover.png",
+        alt: "AI-Assisted Learning: From Support Tool to Educator Judgment course cover"
+      },
+      newTab: true
     },
     supportingProjects: [
       {
         title: "SSLD Project",
         description:
           "Instruction and program support within a broader learning ecosystem with public-facing courses and strong learner reach.",
-        status: "Active Ecosystem",
         coursePreviews: [
           {
             title: "SSLD Framework / 6D Diagram",
@@ -201,7 +192,7 @@ export const siteContent = {
         ],
         proof: {
           label: "Published courses",
-          value: "262K+ enrolled"
+          value: "264K+ enrolled"
         },
         review: {
           label: "SSLD Self-Learning Course",
@@ -222,150 +213,82 @@ export const siteContent = {
         ]
       },
       {
-        title: "Career Workshop",
+        title: "Beyond the Grind: Reclaiming Meaning in Workplace Learning",
         description:
-          "A discussion-based workshop series on career clarity, networking, and early experience-building.",
+          "A short interactive training module on reflection, compliance, and workplace learning in high-pressure environments.",
         image: {
-          src: "assets/images/career-workshop-map.png",
-          alt: "Career Workshop topic map and session preview"
+          src: "assets/images/beyond-the-grind-cover.png",
+          alt: "Beyond the Grind interactive workplace learning module cover"
         },
-        bubbles: [
-          {
-            label: "Career Direction Check-In",
-            x: "10%",
-            y: "11%",
-            tone: "light"
-          },
-          {
-            label: "Strategic Networking",
-            x: "50%",
-            y: "46%",
-            tone: "accent",
-            featured: true
-          },
-          {
-            label: "AI and Education Hiring",
-            x: "79%",
-            y: "16%",
-            tone: "dark"
-          },
-          {
-            label: "Building Experience from Zero",
-            x: "73%",
-            y: "74%",
-            tone: "light"
-          }
-        ],
         footerTags: [
-          "Discussion-Based",
-          "Career Clarity",
-          "Networking",
-          "Early Experience-Building"
-        ]
+          "Workplace Learning",
+          "Reflection",
+          "Compliance"
+        ],
+        ctaLabel: "View e-Module",
+        embed: {
+          url: "https://view.genially.com/69ca889536d7fcfa06f0025f",
+          title: "Beyond the Grind: Reclaiming Meaning in Workplace Learning"
+        }
       }
-    ]
-  },
-  visualWork: {
-    label: "Visual Work",
-    title: "Presentations & Posters",
-    items: [
-      {
-        title: "Protein Translation",
-        type: "Poster",
-        href: "https://www.canva.cn/design/DAGCpFOSp3Y/QZhrQm7L6qnEaV0RPTd_dg/view?utm_content=DAGCpFOSp3Y&utm_campaign=designshare&utm_medium=embeds&utm_source=link",
-        previewKind: "poster",
-        image: {
-          src: "assets/images/protein-translation.jpg",
-          alt: "Protein Translation poster preview",
-          fit: "contain",
-          position: "center center"
-        }
-      },
-      {
-        title: "Bird Observation",
-        type: "Poster",
-        href: "https://www.canva.cn/design/DAF1aTkLP1E/K_Fi_pI-gzSyCLYJ8idFDg/view?utm_content=DAF1aTkLP1E&utm_campaign=designshare&utm_medium=embeds&utm_source=link",
-        previewKind: "poster",
-        image: {
-          src: "assets/images/bird-observation.jpg",
-          alt: "Bird Observation poster preview",
-          fit: "contain",
-          position: "center center"
-        }
-      },
-      {
-        title: "AI Tools for Education",
-        type: "Slides",
-        href: aiToolsCanvaDeck,
-        previewKind: "slides",
-        slides: [
-          {
-            kind: "image",
+    ],
+    facilitationWork: {
+      title: "Facilitation & Visual Communication",
+      items: [
+        {
+          title: "Career Workshop",
+          description:
+            "A discussion-based workshop series supporting career exploration, networking, and early experience-building.",
+          tags: ["FACILITATION", "CAREER EDUCATION", "LEARNER ENGAGEMENT"],
+          image: {
+            src: "assets/images/career-workshop-map.png",
+            alt: "Career Workshop topic map"
+          }
+        },
+        {
+          title: "Canva Teaching Program",
+          description:
+            "A structured teaching program designed to build practical visual communication skills for university students.",
+          tags: ["CURRICULUM DESIGN", "DIGITAL LITERACY", "PROGRAM DESIGN"],
+          image: {
+            src: "assets/images/canva-cover.jpg",
+            alt: "Canva Teaching Program cover"
+          },
+          action: {
+            label: "View Program",
+            href: canvaTeachingProgramUrl
+          }
+        },
+        {
+          title: "AI Tools for Education",
+          description:
+            "A practical presentation exploring AI-supported tools for learning, engagement, and assessment.",
+          tags: ["AI LITERACY", "EDTECH", "PRESENTATION DESIGN"],
+          image: {
             src: "assets/images/ai-tools-cover.jpg",
-            alt: "AI Tools for Education cover slide",
-            fit: "contain",
-            position: "center center",
-            label: "Cover"
+            alt: "AI Tools for Education presentation cover"
           },
-          {
-            kind: "image",
-            src: "assets/images/ai-tools-framework.jpg",
-            alt: "AI Tools for Education framework slide",
-            fit: "contain",
-            position: "center center",
-            label: "Framework"
-          },
-          {
-            kind: "image",
-            src: "assets/images/ai-tools-collection.jpg",
-            alt: "AI Tools for Education collection slide",
-            fit: "contain",
-            position: "center center",
-            label: "Collection"
-          },
-          {
-            kind: "image",
-            src: "assets/images/ai-tools-toolkit.jpg",
-            alt: "AI Tools for Education toolkit slide",
-            fit: "contain",
-            position: "center center",
-            label: "Toolkit"
+          action: {
+            label: "View Slides",
+            href: aiToolsCanvaDeck
           }
-        ]
-      },
-      {
-        title: "Workplace Learning at Deloitte",
-        type: "Slides",
-        href: workplaceLearningDeck,
-        previewKind: "slides",
-        slides: [
-          {
-            kind: "image",
+        },
+        {
+          title: "Workplace Learning at Deloitte",
+          description:
+            "A visual analysis of workplace learning, organizational context, and employee development.",
+          tags: ["WORKPLACE LEARNING", "L&D", "VISUAL COMMUNICATION"],
+          image: {
             src: "assets/images/deloitte-learning-cover.jpg",
-            alt: "Workplace Learning at Deloitte cover slide",
-            fit: "contain",
-            position: "center center",
-            label: "Cover"
+            alt: "Workplace Learning at Deloitte presentation cover"
           },
-          {
-            kind: "image",
-            src: "assets/images/deloitte-context.jpg",
-            alt: "Workplace Learning at Deloitte context slide",
-            fit: "contain",
-            position: "center center",
-            label: "Context"
-          },
-          {
-            kind: "image",
-            src: "assets/images/deloitte-assessment-map.jpg",
-            alt: "Workplace Learning at Deloitte assessment map slide",
-            fit: "contain",
-            position: "center center",
-            label: "Assessment"
+          action: {
+            label: "View Slides",
+            href: workplaceLearningDeck
           }
-        ]
-      }
-    ]
+        }
+      ]
+    }
   },
   contact: {
     headline: "Let's build something structured and engaging together.",
@@ -388,7 +311,7 @@ export const siteContent = {
       }
     ],
     location: "Toronto, ON",
-    availability: "Open to Opportunities"
+    availability: ["Open to Opportunities", "& Relocation"]
   },
   footer: {
     name: "Jenny (Yuxin) Wang",

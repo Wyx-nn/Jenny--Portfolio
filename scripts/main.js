@@ -100,7 +100,6 @@ const root = {
   home: document.getElementById("home"),
   about: document.getElementById("about"),
   work: document.getElementById("work"),
-  visualWork: document.getElementById("visual-work"),
   contact: document.getElementById("contact"),
   footer: document.getElementById("footer")
 };
@@ -127,9 +126,11 @@ function renderIcon(icon) {
 }
 
 function renderActionLink(action, className = "button") {
-  const externalAttrs = isExternal(action.href)
-    ? ' target="_blank" rel="noreferrer"'
-    : "";
+  const externalAttrs = action.newTab
+    ? ' target="_blank" rel="noopener noreferrer"'
+    : isExternal(action.href)
+      ? ' target="_blank" rel="noreferrer"'
+      : "";
 
   return `
     <a class="${className}${action.tone ? ` ${className}--${action.tone}` : ""}" href="${action.href}"${externalAttrs}>
@@ -204,108 +205,40 @@ function renderHome() {
 }
 
 function buildTimelineEntries(journey) {
-  const [studentUnion, canva, careerWorkshop, ssld, islamMentalHealth] =
-    journey.projects;
-  const [elementary, biology, ielts, minth, deloitte, mathOutreach] =
-    journey.experiences;
-
-  return [
-    {
-      entry: studentUnion,
-      side: "left",
-      label: journey.leftLabel,
-      icon: "groups",
-      nodeAccent: "teal"
-    },
-    { entry: elementary, side: "right", label: journey.rightLabel, icon: "school" },
-    { entry: biology, side: "right", label: journey.rightLabel, icon: "biotech" },
-    { entry: ielts, side: "right", label: journey.rightLabel, icon: "language" },
-    {
-      entry: minth,
-      side: "right",
-      label: journey.rightLabel,
-      pace: "breather",
-      icon: "inventory"
-    },
-    {
-      entry: deloitte,
-      side: "right",
-      label: journey.rightLabel,
-      pace: "featured",
-      icon: "analytics"
-    },
-    {
-      entry: canva,
-      side: "left",
-      label: journey.leftLabel,
-      pace: "featured",
-      icon: "draw"
-    },
-    {
-      entry: careerWorkshop,
-      side: "left",
-      label: journey.leftLabel,
-      pace: "breather",
-      icon: "present"
-    },
-    {
-      entry: ssld,
-      side: "left",
-      label: journey.leftLabel,
-      pace: "featured",
-      icon: "psychology"
-    },
-    {
-      entry: islamMentalHealth,
-      side: "left",
-      label: journey.leftLabel,
-      icon: "diversity"
-    },
-    {
-      entry: mathOutreach,
-      side: "right",
-      label: journey.rightLabel,
-      icon: "calculate"
-    }
-  ];
+  return journey.entries.map((entry, index) => ({
+    entry,
+    side: index % 2 === 0 ? "left" : "right",
+    icon: entry.icon
+  }));
 }
 
-function renderTimelineCard(entry, side, icon, label) {
-  const accentClass = entry.accent ? ` timeline__card--${entry.accent}` : "";
-  const iconClass = entry.accent
-    ? ` timeline__card-icon--${entry.accent}`
-    : " timeline__card-icon--muted";
+function renderTextLines(lines, fallback) {
+  const textLines = Array.isArray(lines) && lines.length > 0 ? lines : [fallback];
+  return textLines.map(escapeHtml).join("<br>");
+}
 
+function renderTimelineCard(entry, side, icon) {
   return `
-    <article class="timeline__card timeline__card--${side}${accentClass}">
+    <article class="timeline__card timeline__card--${side}">
       <div class="timeline__card-copy">
-        <span class="timeline__card-label">${escapeHtml(label)}</span>
-        <h4>${escapeHtml(entry.meta)}</h4>
-        <p class="timeline__card-kicker">${escapeHtml(entry.title)}</p>
+        <h4>${renderTextLines(entry.metaLines, entry.meta)}</h4>
+        <p class="timeline__card-kicker">${renderTextLines(entry.titleLines, entry.title)}</p>
         <div class="timeline__card-facts timeline__card-facts--${side}">
           <span class="timeline__card-period">${escapeHtml(entry.period)}</span>
           <span class="timeline__card-divider" aria-hidden="true"></span>
           ${renderTags(entry.tags, "timeline-tag")}
         </div>
       </div>
-      <span class="timeline__card-icon${iconClass}" aria-hidden="true">${icons[icon] ?? icons.arrow}</span>
+      <span class="timeline__card-icon timeline__card-icon--teal" aria-hidden="true">${icons[icon] ?? icons.arrow}</span>
     </article>
   `;
 }
 
 function renderTimelineRow(item) {
   const rowClasses = [`timeline__row`, `timeline__row--${item.side}`];
-  const nodeClasses = ["timeline__node"];
+  const nodeClasses = ["timeline__node", "timeline__node--teal"];
 
-  if (item.pace) {
-    rowClasses.push(`timeline__row--${item.pace}`);
-  }
-
-  if (item.nodeAccent ?? item.entry.accent) {
-    nodeClasses.push(`timeline__node--${item.nodeAccent ?? item.entry.accent}`);
-  }
-
-  const card = renderTimelineCard(item.entry, item.side, item.icon, item.label);
+  const card = renderTimelineCard(item.entry, item.side, item.icon);
 
   if (item.side === "left") {
     return `
@@ -336,7 +269,9 @@ function renderAbout() {
         <div class="stack stack--sm">
           <p class="eyebrow">${escapeHtml(about.label)}</p>
           <h2>${escapeHtml(about.title)}</h2>
-          <p class="section-copy">${escapeHtml(about.paragraph)}</p>
+          ${about.paragraphs
+            .map((paragraph) => `<p class="section-copy">${escapeHtml(paragraph)}</p>`)
+            .join("")}
         </div>
       </div>
 
@@ -352,7 +287,7 @@ function renderAbout() {
           <h3 class="profile-card__name">${escapeHtml(about.card.name)}</h3>
           <p class="profile-card__meta">
             <span>${escapeHtml(about.card.education)}</span>
-            <span class="profile-card__meta-divider" aria-hidden="true">&bull;</span>
+            <span class="profile-card__meta-divider" aria-hidden="true">&middot;</span>
             <span>${escapeHtml(about.card.location)}</span>
           </p>
         </div>
@@ -371,12 +306,14 @@ function renderAbout() {
                 .join("")}
             </div>
           </div>
-          <div class="profile-card__current-row">
-            <span class="profile-card__label">Currently Learning</span>
-            <p class="profile-card__current">${escapeHtml(
-              about.card.currentlyLearning
-            )}</p>
-          </div>
+          ${
+            about.card.currentlyLearning
+              ? `<div class="profile-card__current-row">
+                  <span class="profile-card__label">Currently Learning</span>
+                  <p class="profile-card__current">${escapeHtml(about.card.currentlyLearning)}</p>
+                </div>`
+              : ""
+          }
         </div>
       </aside>
     </div>
@@ -388,11 +325,6 @@ function renderAbout() {
 
       <div class="journey-shell">
       <div class="timeline">
-        <div class="timeline__labels" aria-hidden="true">
-          <span>${escapeHtml(about.journey.leftLabel)}</span>
-          <span>${escapeHtml(about.journey.rightLabel)}</span>
-        </div>
-
         <div class="timeline__rows">
           ${timelineEntries.map((item) => renderTimelineRow(item)).join("")}
         </div>
@@ -404,7 +336,7 @@ function renderAbout() {
 
 function renderWork() {
   const { work } = siteContent;
-  const [ssldProject, careerWorkshop] = work.supportingProjects;
+  const [ssldProject, beyondGrind] = work.supportingProjects;
   const ssldInfoRows = [
     {
       label: ssldProject.proof.label,
@@ -429,21 +361,13 @@ function renderWork() {
 
       <article class="featured-card">
         <div class="featured-card__media">
-          <div class="featured-card__preview">
-            <div class="featured-card__frame">
-              <div class="featured-card__chrome" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
+          <div class="featured-card__showcase">
+            <div class="featured-card__preview">
               <img
                 src="${work.featuredProject.image.src}"
                 alt="${escapeHtml(work.featuredProject.image.alt)}"
                 loading="lazy"
               >
-              <div class="featured-card__overlay" aria-hidden="true">
-                <span class="featured-card__cue">Case Preview</span>
-              </div>
             </div>
           </div>
         </div>
@@ -467,6 +391,7 @@ function renderWork() {
             {
               label: work.featuredProject.ctaLabel,
               href: work.featuredProject.href,
+              newTab: work.featuredProject.newTab,
               tone: "primary",
               icon: "arrow"
             },
@@ -480,9 +405,6 @@ function renderWork() {
           <div class="ecosystem-card__header">
             <div class="ecosystem-card__title-row">
               <h3>${escapeHtml(ssldProject.title)}</h3>
-              <strong class="ecosystem-card__status">${escapeHtml(
-                ssldProject.status
-              )}</strong>
             </div>
 
             <p class="section-copy section-copy--card ecosystem-card__description">${escapeHtml(
@@ -546,148 +468,149 @@ function renderWork() {
         <article class="supporting-card supporting-card--poster">
           <div class="supporting-card__visual supporting-card__visual--image">
             <img
-              src="${careerWorkshop.image.src}"
-              alt="${escapeHtml(careerWorkshop.image.alt)}"
+              src="${beyondGrind.image.src}"
+              alt="${escapeHtml(beyondGrind.image.alt)}"
               loading="lazy"
             >
           </div>
 
           <div class="supporting-card__body">
             <div class="stack stack--xs">
-              <h3>${escapeHtml(careerWorkshop.title)}</h3>
+              <h3>${escapeHtml(beyondGrind.title)}</h3>
               <p class="section-copy section-copy--card">${escapeHtml(
-                careerWorkshop.description
+                beyondGrind.description
               )}</p>
             </div>
 
             <div class="tag-row">
-              ${renderTags(careerWorkshop.footerTags, "tag tag--round")}
+              ${renderTags(beyondGrind.footerTags, "tag tag--round")}
             </div>
+
+            <button class="button button--primary" type="button" data-genially-open>
+              ${escapeHtml(beyondGrind.ctaLabel)}
+              ${renderIcon("arrow")}
+            </button>
           </div>
         </article>
       </div>
+
+      <section class="facilitation-work" aria-labelledby="facilitation-work-title">
+        <div class="facilitation-work__heading">
+          <h3 id="facilitation-work-title">${escapeHtml(work.facilitationWork.title)}</h3>
+        </div>
+
+        <div class="facilitation-work__grid">
+          ${work.facilitationWork.items
+            .map(
+              (item) => `
+                <article class="facilitation-card">
+                  <div class="facilitation-card__visual">
+                    <img src="${item.image.src}" alt="${escapeHtml(item.image.alt)}" loading="lazy">
+                  </div>
+                  <div class="facilitation-card__body">
+                    <h4>${escapeHtml(item.title)}</h4>
+                    <p>${escapeHtml(item.description)}</p>
+                    <div class="tag-row facilitation-card__tags">
+                      ${renderTags(item.tags, "tag tag--round")}
+                    </div>
+                    ${
+                      item.action
+                        ? `<a class="facilitation-card__link" href="${item.action.href}" target="_blank" rel="noopener noreferrer">
+                            ${escapeHtml(item.action.label)} ${renderIcon("arrow")}
+                          </a>`
+                        : ""
+                    }
+                  </div>
+                </article>
+              `
+            )
+            .join("")}
+        </div>
+      </section>
+
+      <dialog class="module-modal" data-genially-modal aria-label="${escapeHtml(
+        beyondGrind.embed.title
+      )}">
+        <div class="module-modal__surface">
+          <button class="module-modal__close" type="button" data-genially-close aria-label="Close e-Module">
+            <span aria-hidden="true">×</span>
+          </button>
+          <div class="module-modal__frame" data-genially-frame></div>
+          <a class="module-modal__fallback" href="${beyondGrind.embed.url}" target="_blank" rel="noopener noreferrer" hidden data-genially-fallback>
+            Open in Genially
+          </a>
+        </div>
+      </dialog>
     </div>
   `;
+
+  enableGeniallyModal(beyondGrind.embed);
 }
 
-function buildArtifactMedia(page, title) {
-  if (page.kind === "document") {
-    return `
-      <iframe
-        class="visual-card__frame visual-card__frame--document"
-        src="${page.src}#page=${page.page}&view=FitH&zoom=page-width&toolbar=0&navpanes=0&scrollbar=0"
-        title="${escapeHtml(`${title} ${page.label ?? `Page ${page.page}`}`)}"
-        loading="lazy"
-        scrolling="no"
-      ></iframe>
-    `;
+function enableGeniallyModal(embed) {
+  const modal = root.work.querySelector("[data-genially-modal]");
+  const openButton = root.work.querySelector("[data-genially-open]");
+  const closeButton = modal?.querySelector("[data-genially-close]");
+  const frameHost = modal?.querySelector("[data-genially-frame]");
+  const fallback = modal?.querySelector("[data-genially-fallback]");
+
+  if (!modal || !openButton || !closeButton || !frameHost || !fallback) {
+    return;
   }
 
-  return `
-    <img
-      class="visual-card__image"
-      src="${page.src}"
-      alt="${escapeHtml(page.alt ?? `${title} preview`)}"
-      loading="lazy"
-      style="object-fit:${page.fit ?? "cover"}; object-position:${page.position ?? "center center"};"
-    >
-  `;
-}
+  const openInNewTab = () => {
+    window.open(embed.url, "_blank", "noopener,noreferrer");
+  };
 
-function renderArtifactCard(item, index) {
-  const isSlides = item.previewKind === "slides";
-  const initialPage = isSlides ? item.slides[0] : item.image;
+  const clearFrame = () => {
+    frameHost.replaceChildren();
+    fallback.hidden = true;
+  };
 
-  return `
-    <article
-      class="visual-card visual-card--${item.previewKind}"
-      data-artifact-index="${index}"
-      aria-label="${escapeHtml(`${item.title} ${item.type} preview`)}"
-    >
-      <div class="visual-card__stage visual-card__stage--${item.previewKind}">
-        <div class="visual-card__viewport" data-artifact-viewport>
-          <div class="visual-card__media" data-artifact-media>
-            ${buildArtifactMedia(initialPage, item.title)}
-          </div>
-          ${
-            isSlides
-              ? `
-                <div class="visual-card__nav" role="group" aria-label="Preview slides for ${escapeHtml(item.title)}">
-                  <div class="visual-card__controls">
-                    <button class="visual-card__control" type="button" data-artifact-prev aria-label="Show previous preview slide">
-                      <span aria-hidden="true">&larr;</span>
-                    </button>
-                    <button class="visual-card__control" type="button" data-artifact-next aria-label="Show next preview slide">
-                      <span aria-hidden="true">&rarr;</span>
-                    </button>
-                  </div>
-                </div>
-              `
-              : ""
-          }
-        </div>
-        <a
-          class="visual-card__open"
-          href="${item.href}"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Open ${item.title}"
-        >
-          <span aria-hidden="true">&nearr;</span>
-        </a>
-      </div>
-    </article>
-  `;
-}
+  const closeModal = () => {
+    if (modal.open) {
+      modal.close();
+    }
+    clearFrame();
+  };
 
-function initArtifactShowcase(items) {
-  const cards = root.visualWork.querySelectorAll("[data-artifact-index]");
-
-  cards.forEach((card) => {
-    const item = items[Number(card.dataset.artifactIndex)];
-
-    if (!item || item.previewKind !== "slides" || item.slides.length < 2) {
+  openButton.addEventListener("click", () => {
+    if (typeof modal.showModal !== "function") {
+      openInNewTab();
       return;
     }
 
-    const media = card.querySelector("[data-artifact-media]");
-    const previousButton = card.querySelector("[data-artifact-prev]");
-    const nextButton = card.querySelector("[data-artifact-next]");
-    let currentIndex = 0;
+    frameHost.innerHTML = `
+      <iframe
+        title="${escapeHtml(embed.title)}"
+        frameborder="0"
+        width="1280"
+        height="720"
+        src="${embed.url}"
+        type="text/html"
+        allowscriptaccess="always"
+        allowfullscreen="true"
+        allow="fullscreen"
+        scrolling="yes"
+        allownetworking="all"
+      ></iframe>
+    `;
 
-    const sync = () => {
-      media.innerHTML = buildArtifactMedia(item.slides[currentIndex], item.title);
-    };
-
-    previousButton.addEventListener("click", () => {
-      currentIndex = (currentIndex - 1 + item.slides.length) % item.slides.length;
-      sync();
+    frameHost.querySelector("iframe")?.addEventListener("error", () => {
+      fallback.hidden = false;
+      openInNewTab();
     });
 
-    nextButton.addEventListener("click", () => {
-      currentIndex = (currentIndex + 1) % item.slides.length;
-      sync();
-    });
+    modal.showModal();
   });
-}
 
-function renderVisualWork() {
-  const { visualWork } = siteContent;
-
-  root.visualWork.innerHTML = `
-    <div class="shell visual-work-stack">
-      <div class="section-heading">
-        <p class="eyebrow">${escapeHtml(visualWork.label)}</p>
-        <h2>${escapeHtml(visualWork.title)}</h2>
-      </div>
-
-      <div class="visual-strip visual-strip--curated" aria-label="Presentations and posters showcase">
-        ${visualWork.items.map((item, index) => renderArtifactCard(item, index)).join("")}
-      </div>
-    </div>
-  `;
-
-  initArtifactShowcase(visualWork.items);
+  closeButton.addEventListener("click", closeModal);
+  modal.addEventListener("close", clearFrame);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      closeModal();
+    }
+  });
 }
 
 function renderContact() {
@@ -726,9 +649,12 @@ function renderContact() {
 
                 <div class="contact-card__meta-block">
                   <span class="contact-card__label">Availability</span>
-                  <strong class="contact-card__availability">${escapeHtml(
-                    contact.availability
-                  )}</strong>
+                  <strong class="contact-card__availability">${contact.availability
+                    .map(
+                      (line) =>
+                        `<span class="contact-card__availability-line">${escapeHtml(line)}</span>`
+                    )
+                    .join("")}</strong>
                 </div>
               </div>
             </div>
@@ -751,7 +677,7 @@ function enableScrollSpy() {
 
     return {
       navId,
-      sectionIds: navId === "work" ? ["work", "visual-work"] : [navId]
+      sectionIds: [navId]
     };
   });
 
@@ -900,7 +826,6 @@ function bootstrap() {
   renderHome();
   renderAbout();
   renderWork();
-  renderVisualWork();
   renderContact();
   renderFooter();
   enableScrollSpy();

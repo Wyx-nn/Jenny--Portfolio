@@ -17,10 +17,14 @@ $mimeTypes = @{
   ".js" = "text/javascript; charset=utf-8"
   ".json" = "application/json; charset=utf-8"
   ".md" = "text/plain; charset=utf-8"
+  ".mp4" = "video/mp4"
   ".png" = "image/png"
   ".svg" = "image/svg+xml"
+  ".ttf" = "font/ttf"
   ".txt" = "text/plain; charset=utf-8"
   ".webp" = "image/webp"
+  ".woff" = "font/woff"
+  ".woff2" = "font/woff2"
 }
 
 function Send-StringResponse {
